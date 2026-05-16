@@ -1,3 +1,4 @@
+import { fetchLatestWaWebVersion } from '@whiskeysockets/baileys';
 import { createBot, createProvider, createFlow, MemoryDB } from '@builderbot/bot';
 import { BaileysProvider } from '@builderbot/provider-baileys';
 import { flowPrincipal, flowFallback } from './flows/main.flow.js';
@@ -14,7 +15,10 @@ const PORT = process.env.PORT ?? 3008;
 const main = async () => {
     // Configuración del Proveedor (Baileys)
     // Nota opcional: Si tienes problemas de autenticación, puedes pasar la versión fija como en el ejemplo
-    const adapterProvider = createProvider(BaileysProvider);
+    const { version } = await fetchLatestWaWebVersion();
+    const adapterProvider = createProvider(BaileysProvider, {
+        version
+    });
 
     // Configuración de la Base de Datos (Memoria para el estado del bot)
     const adapterDB = new MemoryDB();
@@ -27,7 +31,7 @@ const main = async () => {
         flowAgendar,
         flowSeleccionFecha,
         flowAdminAlerta,
-        flowFallback 
+        flowFallback
     ]);
 
     // 2. Extraer 'httpServer' de la inicialización del bot
