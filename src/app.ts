@@ -5,11 +5,15 @@ import { flowCatalogo, flowUbicacion } from './flows/info.flow.js';
 import { flowAgendar, flowSeleccionFecha } from './flows/booking.flow.js';
 import { flowAdminAlerta } from './flows/admin.flow.js';
 
+// 1. Definir el puerto (por defecto 3008 si no existe en las variables de entorno)
+const PORT = process.env.PORT ?? 3008;
+
 /**
  * Función Principal de Inicio
  */
 const main = async () => {
     // Configuración del Proveedor (Baileys)
+    // Nota opcional: Si tienes problemas de autenticación, puedes pasar la versión fija como en el ejemplo
     const adapterProvider = createProvider(BaileysProvider);
 
     // Configuración de la Base de Datos (Memoria para el estado del bot)
@@ -23,11 +27,11 @@ const main = async () => {
         flowAgendar,
         flowSeleccionFecha,
         flowAdminAlerta,
-        flowFallback // El fallback siempre al final o como manejador global
+        flowFallback 
     ]);
 
-    // Inicialización del Bot
-    const { handleCtx } = await createBot({
+    // 2. Extraer 'httpServer' de la inicialización del bot
+    const { handleCtx, httpServer } = await createBot({
         flow: adapterFlow,
         provider: adapterProvider,
         database: adapterDB,
@@ -35,6 +39,10 @@ const main = async () => {
 
     console.log('--- 🦷 OdontoArte Bot Beta Iniciado 🦷 ---');
     console.log('Esperando mensajes...');
+
+    // 3. Encender el servidor HTTP para habilitar el servicio del QR
+    httpServer(+PORT);
+    console.log(`Servidor HTTP del bot corriendo en el puerto ${PORT}`);
 };
 
 main();
