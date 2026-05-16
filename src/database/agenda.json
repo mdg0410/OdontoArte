@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "date": "2026-06-01",
+    "time": "09:00",
+    "available": true
+  },
+  {
+    "id": 2,
+    "date": "2026-06-01",
+    "time": "11:00",
+    "available": true
+  },
+  {
+    "id": 3,
+    "date": "2026-06-02",
+    "time": "15:00",
+    "available": true
+  },
+  {
+    "id": 4,
+    "date": "2026-06-03",
+    "time": "10:00",
+    "available": true
+  }
+]
